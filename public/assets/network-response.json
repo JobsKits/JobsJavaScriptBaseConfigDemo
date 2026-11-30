@@ -1,0 +1,4 @@
+{
+  "source": "Jobs Web Demo",
+  "items": [{"id": 1, "title": "GET sample"}, {"id": 2, "title": "Local fixture"}]
+}

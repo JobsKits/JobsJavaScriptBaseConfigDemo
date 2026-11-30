@@ -1,0 +1,7 @@
+{
+  "name": "@jobs-web/advanced-list",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./index.js", "./style.css": "./style.css" }
+}
