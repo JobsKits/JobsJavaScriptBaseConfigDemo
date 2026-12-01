@@ -1,31 +1,32 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { activeLocale, catalog, createTimer, loadPreferences, orderedGroups, records, savePreferences, searchCatalog, summarizeText } from '@jobs-web/lab';
-import { labs } from '../src/labs.js';
-import { extendedLabs } from '../src/extended-labs.js';
-import { containerLabs } from '../src/container-labs.js';
+import { activeLocale, catalog, createTimer, getRoute, loadPreferences, orderedGroups, records, savePreferences, searchCatalog, summarizeText } from '@jobs-web/lab';
+import { allLabs } from '../src/demo-labs.js';
+import { worldClockEntries } from '../src/world-clock.js';
 
-test('starts from the same Swift inventory and gives every mounted demo one owner', () => {
-  assert.equal(catalog.length, 18);
-  assert.equal(records.length, 168);
-  const ids = new Set(records.map(route => route.id));
-  assert.equal(ids.size, 168);
-  const implemented = new Set();
-  for (const group of [labs, extendedLabs, containerLabs]) {
-    for (const [route, lab] of Object.entries(group)) {
-      assert(ids.has(route), route);
-      assert.equal(typeof lab.mount, 'function');
-      assert(['supported', 'partial'].includes(lab.status));
-      assert(!implemented.has(route), route);
-      implemented.add(route);
-    }
+test('exposes only working Web labs and identifies labs that need a particular host', () => {
+  assert.deepEqual(records.map(route => route.id).sort(), Object.keys(allLabs).sort());
+  for (const lab of Object.values(allLabs)) {
+    assert.equal(typeof lab.mount, 'function');
+    assert(['supported', 'partial', 'native-host', 'browser-only'].includes(lab.status));
   }
+  assert.equal(allLabs.NativeSDKBridgeDemo.status, 'native-host');
+  assert.equal(allLabs.JobsPWADemoVC.status, 'browser-only');
+});
+
+test('uses JavaScript storage titles and resolves legacy bookmarks to the actual equivalents', () => {
+  const database = catalog.find(group => group.id === 'database');
+  assert.deepEqual(database.children.map(entry => entry.title), ['IndexedDB', 'localStorage', 'sessionStorage']);
+  assert.equal(getRoute('FMDBDemoVC').id, 'IndexedDBDemo');
+  assert.equal(getRoute('YTKNetworkDemoVC.CONNECT').id, 'JobsNetworkingDemoVC');
+  assert.equal(getRoute('JobsARKitDemoVC'), undefined);
+  assert.deepEqual(searchCatalog('FMDB', 'en'), []);
 });
 
 test('ranks exact controller IDs first and searches both localized and source labels', () => {
   assert.equal(searchCatalog('jobscountdowndemovc', 'en')[0].id, 'JobsCountdownDemoVC');
   assert(searchCatalog('倒计时', 'en').some(route => route.id === 'JobsCountdownDemoVC'));
-  assert(searchCatalog('database', 'en').some(route => route.id === 'FMDBDemoVC'));
+  assert(searchCatalog('database', 'en').some(route => route.id === 'IndexedDBDemo'));
   assert.deepEqual(searchCatalog('  ', 'en'), []);
 });
 
@@ -38,11 +39,13 @@ test('normalizes browser language preferences and saves valid options', () => {
   assert.equal(activeLocale('bo', ['en-US']), 'bo');
   const prefs = loadPreferences(storage);
   assert.equal(prefs.splash, true);
+  assert.equal(prefs.showFloatingClock, true);
   assert.equal(prefs.theme, 'system');
-  assert(savePreferences(storage, { ...prefs, theme: 'dark', splash: false, language: 'en', history: ['demo', 'demo', 3] }));
+  assert(savePreferences(storage, { ...prefs, theme: 'dark', splash: false, showFloatingClock: false, language: 'en', history: ['demo', 'demo', 3] }));
   assert.deepEqual(loadPreferences(storage).history, ['demo']);
   assert.equal(loadPreferences(storage).theme, 'dark');
   assert.equal(loadPreferences(storage).splash, false);
+  assert.equal(loadPreferences(storage).showFloatingClock, false);
   assert.equal(loadPreferences(storage).language, 'en');
   assert(!savePreferences(undefined, prefs));
   assert.equal(loadPreferences(undefined).theme, 'system');
@@ -50,7 +53,7 @@ test('normalizes browser language preferences and saves valid options', () => {
 
 test('restores group order and keeps the last group at the bottom', () => {
   const group = orderedGroups(['other', 'database', 'missing', 'database']);
-  assert.equal(group.length, 18);
+  assert.equal(group.length, catalog.length);
   assert.equal(group[0].id, 'database');
   assert.equal(group.at(-1).id, 'other');
 });
@@ -67,6 +70,17 @@ test('uses an absolute elapsed clock through start, pause, resume, completion an
   clock += 5000;
   assert.deepEqual(timer.snapshot(), { running: false, finished: true, milliseconds: 0 });
   assert.equal(timer.reset().milliseconds, 7000);
+});
+
+test('selects one world-clock zone per effective UTC offset and accounts for DST', () => {
+  const winter = worldClockEntries(new Date('2025-01-15T12:00:00Z'));
+  const summer = worldClockEntries(new Date('2025-07-15T12:00:00Z'));
+  assert.equal(new Set(winter.map(entry => entry.offset)).size, winter.length);
+  assert.equal(winter.find(entry => entry.zone === 'Europe/Paris').offset, 60);
+  assert.equal(summer.find(entry => entry.zone === 'Europe/Paris').offset, 120);
+  assert.equal(winter.find(entry => entry.zone === 'America/New_York').offset, -300);
+  assert.equal(summer.find(entry => entry.zone === 'America/New_York').offset, -240);
+  assert(winter.some(entry => entry.offset === 330) && winter.some(entry => entry.offset === 345));
 });
 
 test('measures Unicode text and normalizes Windows line breaks', () => {

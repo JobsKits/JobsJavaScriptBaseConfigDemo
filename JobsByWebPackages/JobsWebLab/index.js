@@ -1,6 +1,9 @@
 import catalog from './catalog.json' with { type: 'json' };
 import catalogMessages from './catalog-localizations.json' with { type: 'json' };
 import shellMessages from './translations.json' with { type: 'json' };
+import databaseMessages from './database-localizations.json' with { type: 'json' };
+import webMessages from './web-localizations.json' with { type: 'json' };
+import settingsMessages from './settings-localizations.json' with { type: 'json' };
 
 export { catalog };
 
@@ -12,9 +15,20 @@ export const languages = [
 ];
 
 export const themes = [['system', '跟随系统'], ['light', '白天'], ['dark', '黑夜']];
+export const splashContents = [
+  ['localImage', '本地图片'], ['localGif', '本地 GIF'], ['remoteImage', '远程图片'],
+  ['localVideo', '本地视频'], ['remoteVideo', '远程视频'],
+];
+export const cellTextStyles = [
+  ['normal', '一般模式'], ['truncate', '省略号模式'], ['shrink', '缩小字体模式'],
+  ['continuous', '连续跑马灯'], ['pingPong', '左右来回滚动'],
+];
 const languageIDs = new Set(languages.slice(1).map(([id]) => id));
 const defaults = {
-  theme: 'system', language: 'system', splash: true, order: [], saved: [], recent: [], history: [],
+  theme: 'system', language: 'system', splash: true, showFloatingClock: true,
+  returnToTop: true, drawerMode: 'following', appEntry: 'demo', deinitTips: true,
+  collapseOnDemoReturn: true, splashContent: 'localImage', cellText: 'continuous',
+  order: [], saved: [], recent: [], history: [],
 };
 const storageKey = 'jobs.javascript.demo.preferences.v1';
 
@@ -24,7 +38,13 @@ export function loadPreferences(storage) {
     const prefs = { ...defaults };
     if (themes.some(([id]) => id === input?.theme)) prefs.theme = input.theme;
     if (input?.language === 'system' || languageIDs.has(input?.language)) prefs.language = input.language;
-    if (typeof input?.splash === 'boolean') prefs.splash = input.splash;
+    for (const key of ['splash', 'showFloatingClock', 'returnToTop', 'deinitTips', 'collapseOnDemoReturn']) {
+      if (typeof input?.[key] === 'boolean') prefs[key] = input[key];
+    }
+    if (['following', 'fixed'].includes(input?.drawerMode)) prefs.drawerMode = input.drawerMode;
+    if (['demo', 'tabs'].includes(input?.appEntry)) prefs.appEntry = input.appEntry;
+    if (splashContents.some(([id]) => id === input?.splashContent)) prefs.splashContent = input.splashContent;
+    if (cellTextStyles.some(([id]) => id === input?.cellText)) prefs.cellText = input.cellText;
     for (const key of ['order', 'saved', 'recent', 'history']) {
       if (Array.isArray(input?.[key])) {
         prefs[key] = [...new Set(input[key].filter(value => typeof value === 'string' && value.length <= 300))].slice(0, 50);
@@ -79,7 +99,6 @@ const webEnglish = {
   '起始秒数': 'Start seconds', '结束秒数': 'End seconds',
   '新增记录': 'Add record', '已保存记录': 'Saved records', '没有记录': 'No records', '取消编辑': 'Cancel edit',
   '清除全部记录': 'Delete all records', '删除全部记录？': 'Delete all records?',
-  '数据库交互适配为本地浏览器存储。': 'These database operations use local browser storage.',
   '预置文本': 'Sample text', '文本输入': 'Text input', '字符': 'Characters', '词': 'Words', '行': 'Lines',
   '重置': 'Reset', '停止': 'Stop', '开始': 'Start', '继续': 'Resume', '暂停': 'Pause', '清空': 'Clear',
   '请输入查询内容': 'Enter a title, group, or Swift ID', '复制': 'Copy', '取消': 'Cancel',
@@ -93,22 +112,24 @@ const preferenceLabels = {
 
 export function translate(locale, key) {
   if (key === '主题' || key === '语言') return preferenceLabels[locale]?.[key === '主题' ? 0 : 1] ?? key;
-  return (locale === 'en' ? webEnglish[key] : undefined)
+  return settingsMessages[locale]?.[key] ?? webMessages[locale]?.[key] ?? databaseMessages[locale]?.[key] ?? (locale === 'en' ? webEnglish[key] : undefined)
     ?? shellMessages[locale]?.[key] ?? catalogMessages[locale]?.[key] ?? key;
 }
 
 export const records = [];
 const byID = new Map();
+const byAlias = new Map();
 function indexEntry(entry, group) {
   if (byID.has(entry.id)) throw new Error(`Duplicate route ${entry.id}`);
   const record = { ...entry, group };
   byID.set(entry.id, record);
+  for (const alias of entry.aliases ?? []) byAlias.set(alias, record);
   records.push(record);
   for (const child of entry.children ?? []) indexEntry(child, group);
 }
 for (const group of catalog) for (const entry of group.children) indexEntry(entry, group);
 
-export const getRoute = id => byID.get(id);
+export const getRoute = id => byID.get(id) ?? byAlias.get(id);
 const normalize = value => value.normalize('NFKC').toLowerCase().trim();
 
 export function searchCatalog(query, locale) {

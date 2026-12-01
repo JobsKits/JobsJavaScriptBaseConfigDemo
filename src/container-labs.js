@@ -114,6 +114,11 @@ function offline(host, { t }) {
   const scope = new URL(asset('jobs-container/offline/'), document.baseURI);
   const worker = new URL('worker.js', scope);
   const status = el('pre', { role: 'status' });
+  if (window.webkit?.messageHandlers?.jobsNative || window.JobsNative) {
+    status.textContent = t('请在系统浏览器中打开此页，体验 Service Worker 离线缓存。');
+    panel(host, status);
+    return;
+  }
   const canRegister = 'serviceWorker' in navigator && 'caches' in window;
   function action(fn) {
     return async () => {
@@ -147,5 +152,5 @@ export const containerLabs = {
   JobsMultiSessionDemoVC: { mount: sessions, status: 'partial' },
   JobsMPaaSDemoVC: { mount: packageCatalog, status: 'partial' },
   JobsSandboxDemoVC: { mount: drafts, status: 'supported' },
-  JobsPWADemoVC: { mount: offline, status: 'supported' },
+  JobsPWADemoVC: { mount: offline, status: 'browser-only' },
 };

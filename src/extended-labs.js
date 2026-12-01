@@ -529,7 +529,6 @@ export const extendedLabs = {
   JobsContextMenuDemoVC: { mount: selectionLab, status: 'partial' },
   UITextFieldDemoVC: { mount: formLab, status: 'supported' },
   UITextViewDemoVC: { mount: formLab, status: 'supported' },
-  KeyboardDemoVC: { mount: formLab, status: 'partial' },
   LunarDemoVC: { mount: lunarLab, status: 'supported' },
   RichTextDemoVC: { mount: textPreviewLab, status: 'partial' },
   JobsBulletTextDemoVC: { mount: textPreviewLab, status: 'supported' },

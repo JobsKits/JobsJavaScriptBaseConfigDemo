@@ -1,0 +1,58 @@
+plugins {
+    id 'com.android.application' version '9.5.3'
+}
+
+android {
+    namespace = 'com.jobs.javascript.demo.android'
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
+    buildToolsVersion = '37.0.0'
+
+    defaultConfig {
+        applicationId = 'com.jobs.javascript.demo.android'
+        minSdk = 26
+        targetSdk = 37
+        versionCode = 1
+        versionName = '1.0.0'
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.14.0'
+}
+
+abstract class CopyWebDemo extends DefaultTask {
+    @Internal abstract DirectoryProperty getWebDist()
+    @InputFiles @PathSensitive(PathSensitivity.RELATIVE)
+    FileTree getWebInputs() { webDist.asFileTree }
+
+    @OutputDirectory abstract DirectoryProperty getAssetsDirectory()
+    @javax.inject.Inject abstract FileSystemOperations getFiles()
+
+    @TaskAction
+    void copy() {
+        if (!webDist.file('index.html').get().asFile.isFile()) {
+            throw new GradleException('Run npm run build in the JavaScript project before assembling this host.')
+        }
+        files.sync {
+            from(webDist)
+            into(assetsDirectory)
+        }
+    }
+}
+
+androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+    def copyWebDemo = tasks.register("copy${variant.name.capitalize()}WebDemo", CopyWebDemo) {
+        webDist.set(layout.projectDirectory.dir('../../../dist'))
+        assetsDirectory.set(layout.buildDirectory.dir("generated/${variant.name}WebDemoAssets"))
+    }
+    variant.sources.assets.addGeneratedSourceDirectory(copyWebDemo) { it.assetsDirectory }
+}

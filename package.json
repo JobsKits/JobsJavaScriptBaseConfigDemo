@@ -10,7 +10,7 @@
     "JobsByWebPackages/*"
   ],
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
+    "dev": "vite --host 127.0.0.1 --open",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "postinstall": "node Tools/postinstall.mjs",

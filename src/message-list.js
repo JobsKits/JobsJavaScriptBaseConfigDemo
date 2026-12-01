@@ -1,5 +1,4 @@
 import { JobsAdvancedList, JobsAdvancedListConfig, JobsAdvancedListModel } from '@jobs-web/advanced-list';
-import '@jobs-web/advanced-list/style.css';
 import { button, el } from './dom.js';
 
 export function mountMessageList(container, { t }) {

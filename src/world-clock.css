@@ -1,0 +1,107 @@
+.world-clock {
+  display: grid;
+  gap: 14px;
+  color: var(--text);
+}
+
+.world-clock-format {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.world-clock-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  width: 50px;
+  min-height: 44px;
+}
+
+.world-clock-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.world-clock-switch span {
+  width: 100%;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--muted);
+  pointer-events: none;
+}
+
+.world-clock-switch span::after {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  content: '';
+}
+
+.world-clock-switch input:checked + span { background: #24734a; }
+.world-clock-switch input:checked + span::after { margin-inline-start: auto; }
+.world-clock-switch input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.world-clock-local {
+  display: grid;
+  gap: 3px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: #daf7ee;
+  color: #144c3d;
+  overflow-wrap: anywhere;
+}
+
+.world-clock :is(h2, p) { margin: 0; }
+.world-clock-local h2 { margin-bottom: 4px; font-size: 1.13rem; }
+.world-clock-time { font-variant-numeric: tabular-nums; }
+.world-clock-local .world-clock-time { margin-block: 4px; font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 700; }
+.world-clock-local :is(span, .world-clock-date) { color: #255c4d; }
+[data-theme='dark'] .world-clock-local { background: #123d34; color: #dbfbf0; }
+[data-theme='dark'] .world-clock-local :is(span, .world-clock-date) { color: #b4e2d5; }
+.world-clock-heading { padding-inline: 12px; color: var(--muted); font-size: .9rem; font-weight: 600; }
+
+.world-clock-zones {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  list-style: none;
+}
+
+.world-clock-zones:empty { display: none; }
+
+.world-clock-zone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 12px;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+
+.world-clock-zone + .world-clock-zone { border-top: 1px solid var(--line); }
+.world-clock-zone-name { display: grid; gap: 2px; }
+.world-clock-zone .world-clock-time { white-space: nowrap; }
+.world-clock-zone-name span, .world-clock-zone .world-clock-date { color: var(--muted); font-size: .875rem; }
+.world-clock-zone .world-clock-date { grid-column: 1 / -1; }
+.world-clock-empty { justify-self: start; }

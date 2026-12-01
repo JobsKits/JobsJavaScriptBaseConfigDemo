@@ -1,4 +1,5 @@
 import { createTimer, searchCatalog, summarizeText } from '@jobs-web/lab';
+import { databaseLabs } from './database-labs.js';
 import { asset, button, el } from './dom.js';
 
 function addPanel(host, ...children) {
@@ -148,60 +149,8 @@ function textLab(host, { t }) {
   addPanel(host, labeled(t, '文本输入', input), result, button(t('清空'), () => { input.value = ''; refresh(); input.focus(); }));
 }
 
-function storageLab(host, { t }, id) {
-  const key = `jobs.javascript.db.v1.${id}`;
-  const status = el('p', { role: 'status' });
-  let rows = [];
-  let selected = null;
-  try {
-    const data = JSON.parse(localStorage.getItem(key) ?? '[]');
-    if (Array.isArray(data)) rows = data.filter(row => typeof row?.id === 'string' && typeof row.name === 'string' && Number.isInteger(row.age));
-  } catch { status.textContent = t('读取失败'); }
-  const name = el('input', { type: 'text', maxlength: 80, required: true, placeholder: t('输入姓名'), 'aria-label': t('输入姓名') });
-  const age = el('input', { type: 'number', min: 0, max: 150, required: true, placeholder: t('输入年龄'), 'aria-label': t('输入年龄') });
-  const query = el('input', { type: 'search', onInput: render, 'aria-label': t('查询记录') });
-  const list = el('ul', { class: 'lab-records' });
-  const submit = el('button', { type: 'submit', class: 'primary' }, t('新增记录'));
-  const form = el('form', { onSubmit: save }, labeled(t, '名称', name), labeled(t, '年龄', age), el('div', { class: 'lab-actions' }, submit, button(t('取消编辑'), clearForm)));
-  function clearForm() {
-    selected = null;
-    form.reset();
-    submit.textContent = t('新增记录');
-  }
-  function persist(next) {
-    try { localStorage.setItem(key, JSON.stringify(next)); }
-    catch { status.textContent = t('写入本地存储失败'); return false; }
-    rows = next;
-    render();
-    return true;
-  }
-  function save(event) {
-    event.preventDefault();
-    if (!name.value.trim() || !Number.isInteger(age.valueAsNumber)) return;
-    const row = { id: selected ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`, name: name.value.trim(), age: age.valueAsNumber };
-    if (persist(selected ? rows.map(item => item.id === selected ? row : item) : [...rows, row])) {
-      status.textContent = `${t('已保存记录')} ${row.name}`;
-      clearForm();
-    }
-  }
-  function render() {
-    const matches = rows.filter(row => row.name.toLowerCase().includes(query.value.trim().toLowerCase()));
-    list.replaceChildren(...matches.map(row => el('li', { class: 'lab-record' }, el('strong', {}, row.name), String(row.age),
-      el('div', { class: 'lab-actions' }, button(t('编辑'), () => { selected = row.id; name.value = row.name; age.value = row.age; submit.textContent = t('保存记录'); name.focus(); }),
-        button(t('删除'), () => { if (persist(rows.filter(item => item.id !== row.id)) && selected === row.id) clearForm(); })))),
-    ...(!matches.length ? [el('li', { class: 'muted' }, t('没有记录'))] : []));
-  }
-  addPanel(host, el('p', { class: 'muted' }, t('数据库交互适配为本地浏览器存储。')), form, labeled(t, '查询记录', query), list, status);
-  render();
-}
-
-function networkLab(host, { t }, id) {
-  const short = id.split('.')[1];
+function networkLab(host, { t }) {
   let controller;
-  const methods = ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'HEAD', 'OPTIONS', 'CONNECT', 'TRACE'];
-  const chosen = el('select', {}, methods.map(name => el('option', { value: name }, name)));
-  chosen.value = methods.includes(short) ? short : 'GET';
-  chosen.disabled = methods.includes(short);
   const output = el('pre', {}, '');
   const status = el('p', { role: 'status' });
   const run = button(t('发送请求'), async () => {
@@ -216,7 +165,7 @@ function networkLab(host, { t }, id) {
       const response = await fetch(asset('network-response.json'), { signal: request.signal });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
-      output.textContent = JSON.stringify({ method: chosen.value, status: response.status, fixture: data }, null, 2);
+      output.textContent = JSON.stringify({ method: 'GET', status: response.status, fixture: data }, null, 2);
       status.textContent = t('请求完成');
     } catch (error) {
       status.textContent = request.signal.aborted ? t('请求已取消') : error.message;
@@ -225,7 +174,7 @@ function networkLab(host, { t }, id) {
     }
   }, { class: 'primary' });
   const cancel = button(t('取消'), () => controller?.abort(), { disabled: true });
-  addPanel(host, el('p', { class: 'muted' }, t('使用应用自带 HTTP 样例响应，方法选择用于演示。')), labeled(t, '请求方法', chosen), el('div', { class: 'lab-actions' }, run, cancel), status, output);
+  addPanel(host, el('p', { class: 'muted' }, t('使用 Fetch GET 读取应用内的 JSON，并可取消请求。')), el('div', { class: 'lab-actions' }, run, cancel), status, output);
   return () => controller?.abort();
 }
 
@@ -299,20 +248,21 @@ function searchLab(host, { t }) {
 }
 
 const routeGroups = [
-  [timerLab, 'supported', ['JobsCountdownDemoVC', 'JobsCountdownLayerDemoVC', 'TimerDemoVC', 'JobsTimerMgrDemoVC']],
+  [timerLab, 'supported', ['JobsCountdownDemoVC', 'JobsCountdownLayerDemoVC', 'TimerDemoVC']],
   [clockLab, 'supported', ['ClockDemoVC', 'JobsImageRotationDemoVC']],
-  [progressLab, 'partial', ['JobsSysProgressDemoVC', 'JobsProgressDemoVC', 'FTDashboadDemoVC']],
+  [progressLab, 'supported', ['JobsProgressDemoVC']],
   [workerLab, 'supported', ['JobsWorkerDemoVC']],
-  [textLab, 'partial', ['JobsTextDemoVC']],
-  [storageLab, 'partial', ['JobsCoreDataDemoVC', 'FMDBDemoVC', 'JobsRealmDemoVC', 'WCDBDemoVC', 'ObjectBoxDemoVC']],
-  [networkLab, 'partial', ['JobsNetworkingDemoVC', 'MoyaDemoVC', 'AFDemoVC', 'JobsNetworkingListDemoVC.requestAPI',
-    'JobsNetworkingListDemoVC.generalRequest', ...['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'HEAD', 'OPTIONS', 'CONNECT', 'TRACE'].map(verb => `YTKNetworkDemoVC.${verb}`)]],
+  [textLab, 'supported', ['JobsTextDemoVC']],
+  [networkLab, 'supported', ['JobsNetworkingDemoVC']],
   [stepperLab, 'supported', ['JobsSwiftNumberStepperDemoVC']],
-  [eventLab, 'partial', ['JobsControlEventsDemoVC', 'JobsButtonDemoVC', 'UIButtonDemoVC', 'UIButtonBackgroundColorDemoVC']],
-  [pickerLab, 'partial', ['BRPickerDemoVC', 'JobsSwiftCalendarDemoVC']],
+  [eventLab, 'supported', ['UIButtonDemoVC']],
+  [pickerLab, 'supported', ['JobsSwiftCalendarDemoVC']],
   [messageLab, 'supported', ['ToastDemoVC']],
-  [messageLab, 'partial', ['UIAlertDemoVC', 'SafetyPresentDemoVC', 'FSPopoverDemoVC', 'SwiftEntryKitDemoVC']],
-  [searchLab, 'partial', ['JobsSwiftSearcherDemoVC']],
+  [messageLab, 'supported', ['UIAlertDemoVC']],
+  [searchLab, 'supported', ['JobsSwiftSearcherDemoVC']],
 ];
 
-export const labs = Object.fromEntries(routeGroups.flatMap(([mount, status, ids]) => ids.map(id => [id, { mount, status }])));
+export const labs = {
+  ...databaseLabs,
+  ...Object.fromEntries(routeGroups.flatMap(([mount, status, ids]) => ids.map(id => [id, { mount, status }]))),
+};

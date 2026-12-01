@@ -25,7 +25,7 @@
   const output = document.querySelector('output');
   function request(action, payload) {
     if (!host || parent === window) return;
-    parent.postMessage({ protocol, kind: 'request', action, payload }, host);
+    parent.postMessage({ protocol, kind: 'request', action, payload }, host === 'null' ? '*' : host);
   }
   function saveDraft() {
     request('saveDraft', draft.value);

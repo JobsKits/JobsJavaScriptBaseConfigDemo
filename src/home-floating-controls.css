@@ -1,0 +1,112 @@
+.home-floating-controls {
+  position: fixed;
+  z-index: 3;
+  inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  pointer-events: none;
+  --floating-curve: cubic-bezier(.2, .7, .25, 1);
+  --floating-start: max(15px, calc((100% - var(--shell-width, 100%)) / 2 + 15px));
+  --floating-end: max(10px, calc((100% - var(--shell-width, 100%)) / 2 + 10px));
+}
+
+.home-floating-button {
+  position: absolute;
+  display: grid;
+  place-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: var(--floating-color);
+  color: var(--floating-ink, #fff);
+  box-shadow: 0 2px 10px #11182535;
+  text-align: center;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 170ms var(--floating-curve), box-shadow 170ms var(--floating-curve);
+}
+
+.home-floating-button:hover:enabled { background: var(--floating-color); }
+.home-floating-button:focus-visible { outline-offset: 3px; }
+.home-floating-button:active { transform: scale(.97); box-shadow: 0 1px 4px #11182542; }
+.home-floating-button[data-positioned] {
+  right: auto;
+  bottom: auto;
+}
+.home-floating-button[data-docking] {
+  transition: left 240ms var(--floating-curve), top 240ms var(--floating-curve),
+    transform 170ms var(--floating-curve), box-shadow 170ms var(--floating-curve);
+}
+.home-floating-button[data-dragging] {
+  z-index: 1;
+  cursor: grabbing;
+  transform: none;
+  transition: none;
+}
+
+.home-floating-clock {
+  --floating-color: #1565c0;
+  top: calc(var(--header, 68px) + 8px);
+  left: var(--floating-start);
+  gap: 2px;
+  min-inline-size: 114px;
+  max-inline-size: min(220px, calc(100% - 24px));
+  min-block-size: 64px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 1.03rem;
+  line-height: 1.17;
+  overflow-wrap: anywhere;
+}
+.home-floating-clock time { font-size: 1.18em; font-weight: 740; font-variant-numeric: tabular-nums; }
+
+.home-floating-round {
+  bottom: min(48px, max(8px, calc(100% - 58px)));
+  inline-size: 50px;
+  block-size: 50px;
+  border-radius: 50%;
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+.home-floating-fuse { --floating-color: #a922bf; left: var(--floating-start); }
+.home-floating-fuse[data-charging] { transform: scale(1.17); }
+.home-floating-fuse::after {
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: conic-gradient(#fff var(--home-charge-progress, 65%), #fff5 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+  transition: opacity 180ms var(--floating-curve);
+}
+.home-floating-fuse[data-charging]::after {
+  opacity: 1;
+  animation: home-fuse-charge 1.2s linear forwards;
+}
+
+.home-floating-spin { --floating-color: #ff8c23; --floating-ink: #261708; right: var(--floating-end); }
+.home-floating-spin span {
+  font-variant-numeric: tabular-nums;
+  animation: home-spin 2s linear infinite;
+}
+.home-floating-spin[aria-pressed="true"] span { animation-play-state: paused; }
+
+@property --home-charge-progress {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+@keyframes home-fuse-charge { to { --home-charge-progress: 100%; } }
+@keyframes home-spin { to { transform: rotate(1turn); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-floating-button, .home-floating-button[data-docking], .home-floating-fuse::after { transition: none; }
+  .home-floating-button:active, .home-floating-fuse[data-charging] { transform: none; }
+  .home-floating-spin span, .home-floating-fuse[data-charging]::after { animation: none; }
+  .home-floating-fuse[data-charging]::after { --home-charge-progress: 100%; }
+}
