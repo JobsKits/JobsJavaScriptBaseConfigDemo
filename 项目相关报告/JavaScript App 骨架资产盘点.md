@@ -1,6 +1,6 @@
 # JavaScript App 骨架资产盘点
 
-2026-12-01 对照运行中的 Swift UIKit 模拟器和 JavaScript 源码。运行目录包含 13 组 43 个一级实验。旧 Swift 目录逐项说明、当前路由与适用宿主见 [逐路由对照](<./JavaScript 路由对照表.md>)。
+2026-12-01 对照运行中的 Swift UIKit 模拟器和 JavaScript 源码。运行目录包含 13 组 44 个一级实验。旧 Swift 目录逐项说明、当前路由与适用宿主见 [逐路由对照](<./JavaScript 路由对照表.md>)。
 
 | 资产 | 当前行为、默认值与生命周期 | 实现 |
 | --- | --- | --- |
@@ -8,7 +8,7 @@
 | 右键从终端运行 | 右键「从终端运行项目」执行 `npm run dev`。Vite 默认绑定 `127.0.0.1:5173`，端口被占用时改用可用端口，启动后自动在浏览器打开实际地址。启动行为按次执行，无额外持久化；开发服务在终端前台持续运行，可按 `Ctrl+C` 停止 | [`package.json`](../package.json) |
 | 消息 | 两个入口分别显示紧凑站内信和进阶消息模态弹窗。进阶列表支持自定义单元格、网格、多选、左滑操作和长按置顶／删除。二次确认删除，取消保留数据。样本与选择仅存在于当前页面 | [消息入口](../src/message-list.js)、[列表包](../JobsByWebPackages/JobsWebAdvancedList/README.md) |
 | 开屏 | 直接打开或刷新首页时默认显示 5 秒，默认使用本地图片。右上角显示倒计时，可点击跳过或按 Esc，结束后解除遮挡并恢复首页交互。设置可选择本地图片、GIF、视频或远程图片、视频，远程资源失败时使用本地资源。GIF 和本地视频由项目图标制作，远程图片与视频使用 Jobs 项目公开素材。Demo 深链接直达 | [应用入口](../src/main.js) · [开屏资源](../public/assets/) · [设置选项](../JobsByWebPackages/JobsWebLab/index.js) |
-| 首页与目录 | 居中显示项目图标、功能实验室和 JS 工程名。右侧提供搜索、全部展开或收缩、设置和分组排序。分组卡片显示序号、实际条数、展开状态和方向箭头。首次打开默认展开首组，置顶与分组顺序持久保存。43 个实验按 Swift 对应功能或 Web 能力配置 Cell 图标，搜索、最近使用与置顶沿用同一图标 | [应用入口](../src/main.js) · [实验目录](../JobsByWebPackages/JobsWebLab/catalog.json) · [图标](../src/icons.js) |
+| 首页与目录 | 居中显示项目图标、功能实验室和 JS 工程名。右侧提供搜索、全部展开或收缩、设置和分组排序。分组卡片显示序号、实际条数、展开状态和方向箭头。首次打开默认展开首组，置顶与分组顺序持久保存。44 个实验按 Swift 对应功能或 Web 能力配置 Cell 图标，搜索、最近使用与置顶沿用同一图标 | [应用入口](../src/main.js) · [实验目录](../JobsByWebPackages/JobsWebLab/catalog.json) · [图标](../src/icons.js) |
 | 左侧抽屉 | 显示用户信息、异常日志、最近使用、设置、关于。遮罩接收点按并关闭抽屉。关于收起抽屉后显示短提示并留在当前页。抽屉打开时遮挡首页悬浮控件，关闭后恢复 | [应用入口](../src/main.js) · [交互样式](../src/app-diagnostics.css) |
 | 用户信息 | 展示当前访客身份、应用语言和设备时区。语言与时区由页面读取，打开时展示，不建立用户账号或复制 Swift 中的账号数据 | [诊断与用户信息](../src/app-diagnostics.js) |
 | 异常日志 | 从页面初始化起监听未捕获脚本错误与未处理的 Promise 拒绝，最多保留最近 50 条。按应用来源保存在本地，存储不可用时保留在当前页面内存。日志为空时清空按钮禁用，有记录时可确认清空。浏览器或宿主进程崩溃由各宿主诊断 | [诊断与用户信息](../src/app-diagnostics.js) |
@@ -20,11 +20,13 @@
 | 计时 | 倒计时默认 7→0，可设起止数字、开始、暂停、继续及重置。实验还含时钟、正计时、进度和输入节流防抖。离开路由清理间隔、超时或进行中的 Fetch | [基础实验](../src/labs.js) |
 | 数据库与存储 | IndexedDB 以空列表起步，支持事务增删改查及名称索引。旧浏览器样例记录首次进入时迁移，原值保留。localStorage 保存所选键与值并演示跨标签页同步，sessionStorage 刷新保留且按标签页隔离。数据归各自 Web 来源及宿主 | [存储实验](../src/database-labs.js) |
 | 网络与工具 | Fetch GET 读取工程内 JSON，离开页面取消进行中的请求。扩展实验包含二维码、Code128、剪贴板、本地图片、身份证校验、文本压缩和表单，部分能力受 WebView 版本或权限限制 | [基础实验](../src/labs.js) · [扩展实验](../src/extended-labs.js) |
+| WebSocket 互聊 | 「网络请求」中的 `JobsWebSocketDemoVC` 连接真实终端服务。HTTP 默认用当前网页主机及 `8765`，可手填地址。HTTPS 须使用 WSS。聊天记录留在当前页面，离开时关闭连接。浏览器已验，原生 WebView 待验 | [聊天页](../src/websocket-lab.js) · [浏览器巡检](../Tools/browser-inspection.mjs) |
 | 浏览器容器 | 沙箱 iframe 仅接受合法消息，允许查询宿主和保存草稿。两个账号及两个模块分别保存。Service Worker 在系统浏览器中登记、查看和清除样例目录缓存，WebView 页面显示适用提示 | [容器实验](../src/container-labs.js) · [离线 worker](../public/assets/jobs-container/offline/worker.js) |
 | 原生 SDK 双向桥接 | iOS 和 Android 的 Web 主页面在打开桥接实验时建立通道，JS 可以读取设备与 App 信息、显示原生对话框并收到结果。宿主按钮主动推送事件，离开实验后移除监听并隐藏宿主按钮。数据只显示于当前会话。普通浏览器显示宿主要求 | [JS 桥接](../src/native-bridge.js) · [iOS 控制器](../NativeHosts/iOS/Host/WebHostViewController.swift) · [Android Activity](../NativeHosts/Android/app/src/main/java/com/jobs/javascript/demo/android/MainActivity.java) |
 
 ## 验证
 
+- 2026-12-01 使用本机 Chrome 与真实 `websocket_chat` 在回环地址验证连接、双向文本、主动断开及零未捕获页面异常。每次巡检在 `build/Automation/` 下保留结果、截图及服务日志。同 Wi-Fi 其他实体设备待验。
 - 2026-12-01 截取运行中的 Swift UIKit 设置页，核对源码中的抽屉顺序及 Demo 图标语义。Chrome 使用与 `dist/` 逐字节一致的产物 `index-CLm3k8kQ.js` 和 `index-BVVXA9NB.css`，在 402×874 中文、320×760 英文及 1440×900 英文深色视口实点。43 个实验均可通过深链接打开，零未捕获异常。已验证工具集图标区分、置顶与最近使用图标、关于收起及提示、日志捕获与清空、主题语言与偏好恢复、抽屉跟随与固定、返回收缩与页面销毁提示，以及 5 种开屏内容和 2 种远程失效回退。8 项 Node 测试、安装校验与 Vite 构建通过。证据保存在本机 `build/CIRegression/swift-ui-20261201/`。本轮 JS 原生宿主包与实体设备待复验。
 - 2026-11-30 最终生产包通过 24 项 Chromium 交互验证。桌面鼠标和移动触控均可点遮罩收起抽屉，该次点按由遮罩接收。抽屉内纵向滚动和滑出面板继续保持抽屉开启。三种悬浮控件在 390×844、320×700、1440×900 视口验证，覆盖浮钟拖动吸边及返回恢复、紫色按钮首尾跳转和长按取消、橙色按钮暂停与继续、开屏和抽屉及搜索时隐藏，以及浮钟开关和世界时钟制式跨刷新保存。
 - iPhone 18 Pro 模拟器（iOS 27.2）实触验证三个首页控件、世界时钟进入与返回、橙色按钮暂停及恢复、紫色按钮跳转，以及点右侧遮罩关闭抽屉并保持底层功能菜单关闭。XCTest 通过，Swift Demo 恢复前台。之后调整了视口尺寸变化时控件定位的过渡，改动已纳入上条最终 Chromium 结果。8 项 Node 测试、Vite 生产构建和双端打包均通过。

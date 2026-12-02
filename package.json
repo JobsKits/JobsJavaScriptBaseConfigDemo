@@ -14,7 +14,8 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "postinstall": "node Tools/postinstall.mjs",
-    "test": "node --test Tests/*.test.mjs"
+    "test": "node --test Tests/*.test.mjs",
+    "automation": "node Tools/browser-inspection.mjs javascript"
   },
   "dependencies": {
     "@jobs-web/advanced-list": "1.0.0",
@@ -23,6 +24,7 @@
     "qrcode-generator": "2.0.4"
   },
   "devDependencies": {
+    "playwright": "1.65.1",
     "vite": "8.4.0"
   }
 }

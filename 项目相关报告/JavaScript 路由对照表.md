@@ -1,6 +1,6 @@
 # <span id="前言">JavaScript 路由对照表</span>
 
-2026-12-01 对照运行中的 Swift UIKit 模拟器和此前引入的 Swift 目录快照。当前 [JavaScript 目录](../JobsByWebPackages/JobsWebLab/catalog.json) 按实际技术命名，包含 13 个分组、43 条可运行入口和 0 条二级路由。43 条入口各有功能图标。App 外壳的首页、搜索、最近使用、设置、世界时钟、用户信息、异常日志与旧关于链接另计 8 条页面路由。开屏、弹层与抽屉作为浮层统计。浏览器能力检测与原生宿主要求见 [资产盘点](<./JavaScript App 骨架资产盘点.md>)。
+2026-12-01 对照运行中的 Swift UIKit 模拟器和此前引入的 Swift 目录快照。当前 [JavaScript 目录](../JobsByWebPackages/JobsWebLab/catalog.json) 按实际技术命名，包含 13 个分组、44 条可运行入口和 0 条二级路由。44 条入口各有功能图标。App 外壳的首页、搜索、最近使用、设置、世界时钟、用户信息、异常日志与旧关于链接另计 8 条页面路由。开屏、弹层与抽屉作为浮层统计。浏览器能力检测与原生宿主要求见 [资产盘点](<./JavaScript App 骨架资产盘点.md>)。
 
 ## 一、<span id="current-routes">JavaScript 当前目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -30,6 +30,7 @@
 | Web 组件与异步 | 公历与农历转换 | `Intl.DateTimeFormat` | JS / Web 实现 | `LunarDemoVC` | [源码](../src/extended-labs.js) |
 | Web 组件与异步 | Promise 并发与错误处理 | `Promise.all · Promise.allSettled` | JS / Web 实现 | `PromiseKitDemoVC` | [源码](../src/extended-labs.js) |
 | 网络请求 | Fetch 请求与取消 | `Fetch API · AbortController` | JS / Web 实现 | `JobsNetworkingDemoVC` | [源码](../src/labs.js) |
+| 网络请求 | ↔️ WebSocket 双向通信 | `WebSocket` · `websocket_chat` | 浏览器已验 | `JobsWebSocketDemoVC` | [源码](../src/websocket-lab.js) |
 | 炫技特效 | 可滑动卡片 | `CSS transforms · Pointer Events` | JS / Web 教学子集 | `JobsCardStackDemoVC` | [源码](../src/extended-labs.js) |
 | Web 界面与表单 | 按钮与交互状态 | `HTML button · ARIA` | JS / Web 实现 | `UIButtonDemoVC` | [源码](../src/labs.js) |
 | Web 界面与表单 | 单行输入与密码 | `HTML input` | JS / Web 实现 | `UITextFieldDemoVC` | [源码](../src/extended-labs.js) |
@@ -141,7 +142,7 @@
 | Pods集成@网络请求适用示例 | OPTIONS | `YTKNetworkDemoVC.OPTIONS` | `JobsNetworkingDemoVC` · Fetch 请求与取消 |
 | Pods集成@网络请求适用示例 | CONNECT | `YTKNetworkDemoVC.CONNECT` | `JobsNetworkingDemoVC` · Fetch 请求与取消 |
 | Pods集成@网络请求适用示例 | TRACE | `YTKNetworkDemoVC.TRACE` | `JobsNetworkingDemoVC` · Fetch 请求与取消 |
-| Pods集成@网络请求适用示例 | ↔️ WebSocket 双向通信 | `JobsWebSocketDemoVC` | 当前没有真实 JS 实现，移出运行目录 |
+| Pods集成@网络请求适用示例 | ↔️ WebSocket 双向通信 | `JobsWebSocketDemoVC` | `JobsWebSocketDemoVC` · WebSocket 双向通信 |
 | Pods集成@网络请求适用示例 | 🛜 Moya网络请求框架 | `MoyaDemoVC` | `JobsNetworkingDemoVC` · Fetch 请求与取消 |
 | Pods集成@网络请求适用示例 | 🛜 Alamofire网络请求框架 | `AFDemoVC` | `JobsNetworkingDemoVC` · Fetch 请求与取消 |
 | 3rd集成@区分设备条件编译 | 🚀 Unity | `UnityDemoVC` | 原生或第三方 SDK 能力，移出运行目录 |

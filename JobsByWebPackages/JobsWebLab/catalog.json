@@ -256,6 +256,14 @@
           "YTKNetworkDemoVC.CONNECT",
           "YTKNetworkDemoVC.TRACE"
         ]
+      },
+      {
+        "id": "JobsWebSocketDemoVC",
+        "title": "↔️ WebSocket 双向通信",
+        "subtitle": "WebSocket · websocket_chat",
+        "swiftType": "JobsWebSocketDemoVC",
+        "icon": "server.rack",
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@WebSocket/JobsWebSocketDemoVC/JobsWebSocketDemoVC.swift"
       }
     ]
   },

@@ -1,6 +1,6 @@
 # JavaScript 功能实验室
 
-功能实验室使用原生 JavaScript、DOM 和 CSS。浏览器、iOS WKWebView 和 Android WebView 共用同一套应用逻辑。首页 Cell 图标、侧滑菜单和设置参考 Swift UIKit，实验按 JavaScript 实际可用的技术命名。本工程当前有 13 个分组、43 个一级实验路由和 8 个应用外壳路由。开屏与弹层不计入路由。 [当前目录](./JobsByWebPackages/JobsWebLab/catalog.json) · [Swift 路由对照](<./项目相关报告/JavaScript 路由对照表.md>) · [资产盘点](<./项目相关报告/JavaScript App 骨架资产盘点.md>)
+功能实验室使用原生 JavaScript、DOM 和 CSS。浏览器、iOS WKWebView 和 Android WebView 共用同一套应用逻辑。首页 Cell 图标、侧滑菜单和设置参考 Swift UIKit，实验按 JavaScript 实际可用的技术命名。本工程当前有 13 个分组、44 个一级实验路由和 8 个应用外壳路由。开屏与弹层不计入路由。 [当前目录](./JobsByWebPackages/JobsWebLab/catalog.json) · [Swift 路由对照](<./项目相关报告/JavaScript 路由对照表.md>) · [资产盘点](<./项目相关报告/JavaScript App 骨架资产盘点.md>)
 
 ## 一、开发和构建
 
@@ -20,7 +20,17 @@ npm run preview
 
 父仓的 GitHub Actions 矩阵独立安装和构建此工程，并归档静态产物和日志。 [Web Demo 工作流](../.github/workflows/web-demo-build.yml)
 
+单独推送此子仓至 GitHub 的 `main`、向 `main` 提交 PR 或手动运行时，子仓 CI 会安装、执行 Node 测试并归档生产网页与构建日志。 [子仓工作流](./.github/workflows/ci.yml)
+
 `npm run build` 生成 `dist/`。发布时将整个目录交给静态 HTTP 服务，在同源下使用相对静态资源和 `#demo/路由ID` 链接。浏览器剪贴板需要安全上下文及浏览器授权，Service Worker 离线实验在 HTTPS 或 localhost 的系统浏览器中运行。
+
+### <span id="websocket-chat">WebSocket 局域网互聊与巡检</span>
+
+先运行 [websocket_chat](<../JobsBaseConfig@JobsSwiftBaseConfigDemo/tools/【MacOS】websocket_chat.command/README.md>)，再打开网页。在首页搜索 `JobsWebSocketDemoVC` 打开「WebSocket 双向通信」。HTTP 页面会用当前网页主机名和端口 `8765` 填好聊天地址。聊天服务在另一台电脑或使用其他端口时，填写终端打印的地址。点「连接」后在页面和终端双向发送文本。离开页面会关闭当前连接，会话记录保留在当前页面内存。HTTPS 页面须使用 `wss://` 服务。
+
+其他设备访问网页时，从工程目录运行 `npm run dev -- --host 0.0.0.0`，再用同一局域网内的设备打开开发终端显示的 Network 地址。网页开发服务与聊天服务各自运行。
+
+已安装 Google Chrome 和 Dart 时，执行 `npm run automation` 启动网页、打开正常路由，并通过真实 `websocket_chat` 双向收发、主动断开和采集截图。步骤记录、浏览器异常、截图及子进程日志写到 `build/Automation/` 下本次运行目录。单独检出时用 `JOBS_WEBSOCKET_CHAT_TOOL` 指定 Dart 脚本路径。 [巡检脚本](./Tools/browser-inspection.mjs)
 
 ## 二、iOS 与 Android 宿主
 
