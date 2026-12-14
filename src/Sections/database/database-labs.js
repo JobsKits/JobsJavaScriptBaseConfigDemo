@@ -1,5 +1,5 @@
 import { getRoute } from '@jobs-web/lab';
-import { button, el } from './dom.js';
+import { button, el } from '../../dom.js';
 
 const storagePrefix = 'jobs.javascript.storage.v1.';
 const databaseName = 'jobs.javascript.indexeddb';

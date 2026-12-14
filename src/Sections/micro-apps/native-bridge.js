@@ -1,4 +1,4 @@
-import { button, el } from './dom.js';
+import { button, el } from '../../dom.js';
 
 let androidRequestID = 0;
 

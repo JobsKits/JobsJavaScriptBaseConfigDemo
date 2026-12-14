@@ -226,6 +226,7 @@ private extension WKWebViewConfiguration {
                      bridge: any WKScriptMessageHandlerWithReply,
                      handlerName: String) -> WKWebViewConfiguration {
         let configuration = WKWebViewConfiguration()
+        configuration.allowsInlineMediaPlayback = true
         configuration.setURLSchemeHandler(assets, forURLScheme: BundledWebAssets.scheme)
         configuration.userContentController.addScriptMessageHandler(bridge, contentWorld: .page, name: handlerName)
         return configuration

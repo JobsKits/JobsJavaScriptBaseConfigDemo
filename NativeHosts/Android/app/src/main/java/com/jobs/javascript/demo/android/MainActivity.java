@@ -3,6 +3,7 @@ package com.jobs.javascript.demo.android;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
+import android.content.ClipData;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
@@ -11,6 +12,7 @@ import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -23,6 +25,7 @@ import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.LinearLayout;
 
+import androidx.core.content.FileProvider;
 import androidx.webkit.JavaScriptReplyProxy;
 import androidx.webkit.WebViewAssetLoader;
 import androidx.webkit.WebViewCompat;
@@ -31,17 +34,25 @@ import androidx.webkit.WebViewFeature;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashSet;
 
 public final class MainActivity extends Activity {
     private static final String APP_ORIGIN = "https://appassets.androidplatform.net";
     private static final String ENTRY_PATH = "/demo/index.html";
-    private static final int CHOOSE_IMAGE = 201;
+    private static final int CHOOSE_MEDIA = 201;
+    private static final int CAPTURE_PHOTO = 202;
     private WebView webView;
     private Button nativeEvent;
     private JavaScriptReplyProxy page;
     private AlertDialog alert;
-    private ValueCallback<Uri[]> imageSelection;
+    private ValueCallback<Uri[]> mediaSelection;
+    private final ArrayList<File> captures = new ArrayList<>();
+    private File pendingCapture;
+    private Uri pendingCaptureUri;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -85,19 +96,39 @@ public final class MainActivity extends Activity {
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> result, FileChooserParams params) {
-                if (imageSelection != null) {
+                String url = view.getUrl();
+                if (mediaSelection != null || url == null || !fromApp(Uri.parse(url))) {
                     result.onReceiveValue(null);
                     return true;
                 }
+                mediaSelection = result;
+                if (params.isCaptureEnabled() && startPhotoCapture()) {
+                    return true;
+                }
                 Intent picker = new Intent(Intent.ACTION_OPEN_DOCUMENT)
-                        .addCategory(Intent.CATEGORY_OPENABLE)
-                        .setType("image/*");
-                imageSelection = result;
+                        .addCategory(Intent.CATEGORY_OPENABLE);
+                var acceptedTypes = new LinkedHashSet<String>();
+                for (String type : params.getAcceptTypes()) {
+                    for (String value : type.split(",")) {
+                        if (value.trim().startsWith("image/") || value.trim().startsWith("video/")) {
+                            acceptedTypes.add(value.trim());
+                        }
+                    }
+                }
+                if (acceptedTypes.isEmpty()) {
+                    acceptedTypes.add("image/*");
+                }
+                if (acceptedTypes.size() == 1) {
+                    picker.setType(acceptedTypes.iterator().next());
+                } else {
+                    picker.setType("*/*");
+                    picker.putExtra(Intent.EXTRA_MIME_TYPES, acceptedTypes.toArray(new String[0]));
+                }
+                picker.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
                 try {
-                    startActivityForResult(picker, CHOOSE_IMAGE);
+                    startActivityForResult(picker, CHOOSE_MEDIA);
                 } catch (ActivityNotFoundException error) {
-                    imageSelection = null;
-                    result.onReceiveValue(null);
+                    finishMediaSelection(null);
                 }
                 return true;
             }
@@ -149,14 +180,74 @@ public final class MainActivity extends Activity {
                 && (url.getPort() == -1 || url.getPort() == 443);
     }
 
+    private boolean startPhotoCapture() {
+        var directory = new File(getCacheDir(), "web-captures");
+        if (!directory.isDirectory() && !directory.mkdirs()) {
+            return false;
+        }
+        try {
+            pendingCapture = File.createTempFile("photo-", ".jpg", directory);
+            pendingCaptureUri = FileProvider.getUriForFile(this, getPackageName() + ".captures", pendingCapture);
+            Intent camera = new Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+                    .putExtra(MediaStore.EXTRA_OUTPUT, pendingCaptureUri)
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            camera.setClipData(ClipData.newRawUri("photo", pendingCaptureUri));
+            startActivityForResult(camera, CAPTURE_PHOTO);
+            return true;
+        } catch (IOException | ActivityNotFoundException error) {
+            clearPendingCapture();
+            return false;
+        }
+    }
+
+    private void clearPendingCapture() {
+        if (pendingCaptureUri != null) {
+            revokeUriPermission(pendingCaptureUri, Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        }
+        if (pendingCapture != null) {
+            pendingCapture.delete();
+        }
+        pendingCapture = null;
+        pendingCaptureUri = null;
+    }
+
+    private void finishMediaSelection(Uri[] selection) {
+        ValueCallback<Uri[]> callback = mediaSelection;
+        mediaSelection = null;
+        if (callback != null) {
+            callback.onReceiveValue(selection);
+        }
+    }
+
     @Override
     protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
-        if (request == CHOOSE_IMAGE && imageSelection != null) {
-            ValueCallback<Uri[]> callback = imageSelection;
-            imageSelection = null;
-            Uri uri = result == RESULT_OK && data != null ? data.getData() : null;
-            callback.onReceiveValue(uri != null && "content".equals(uri.getScheme()) ? new Uri[]{uri} : null);
+        if (request == CAPTURE_PHOTO) {
+            Uri[] selection = null;
+            if (result == RESULT_OK && pendingCapture != null && pendingCapture.length() > 0) {
+                selection = new Uri[]{pendingCaptureUri};
+                captures.add(pendingCapture);
+                pendingCapture = null;
+            }
+            clearPendingCapture();
+            finishMediaSelection(selection);
+        } else if (request == CHOOSE_MEDIA) {
+            var selection = new LinkedHashSet<Uri>();
+            if (result == RESULT_OK && data != null) {
+                var files = data.getClipData();
+                if (files != null) {
+                    for (int index = 0; index < files.getItemCount(); index++) {
+                        Uri uri = files.getItemAt(index).getUri();
+                        if (uri != null && "content".equals(uri.getScheme())) {
+                            selection.add(uri);
+                        }
+                    }
+                } else if (data.getData() != null && "content".equals(data.getData().getScheme())) {
+                    selection.add(data.getData());
+                }
+            }
+            finishMediaSelection(selection.isEmpty() ? null : selection.toArray(new Uri[0]));
         }
     }
 
@@ -252,10 +343,8 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        if (imageSelection != null) {
-            imageSelection.onReceiveValue(null);
-            imageSelection = null;
-        }
+        finishMediaSelection(null);
+        clearPendingCapture();
         if (alert != null) {
             alert.dismiss();
         }
@@ -263,6 +352,9 @@ public final class MainActivity extends Activity {
         if (webView != null) {
             ((LinearLayout) webView.getParent()).removeView(webView);
             webView.destroy();
+        }
+        for (File file : captures) {
+            file.delete();
         }
         super.onDestroy();
     }

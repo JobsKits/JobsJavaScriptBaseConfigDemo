@@ -13,13 +13,14 @@
     "dev": "vite --host 127.0.0.1 --open",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "postinstall": "node Tools/postinstall.mjs",
+    "postinstall": "node Scripts/Tools/postinstall.mjs",
     "test": "node --test Tests/*.test.mjs",
-    "automation": "node Tools/browser-inspection.mjs javascript"
+    "automation": "node Scripts/Tools/browser-inspection.mjs javascript"
   },
   "dependencies": {
     "@jobs-web/advanced-list": "1.0.0",
     "@jobs-web/lab": "1.0.0",
+    "@jobs-web/media-grid": "1.0.0",
     "jsbarcode": "3.12.3",
     "qrcode-generator": "2.0.4"
   },

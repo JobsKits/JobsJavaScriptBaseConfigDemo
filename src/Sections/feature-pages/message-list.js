@@ -1,5 +1,5 @@
 import { JobsAdvancedList, JobsAdvancedListConfig, JobsAdvancedListModel } from '@jobs-web/advanced-list';
-import { button, el } from './dom.js';
+import { button, el } from '../../dom.js';
 
 export function mountMessageList(container, { t }) {
   const entries = Array.from({ length: 12 }, (_, index) => ({

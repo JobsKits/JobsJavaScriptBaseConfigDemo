@@ -8,12 +8,12 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+const root = fileURLToPath(new URL('../../', import.meta.url));
 const family = process.argv[2];
 const isUni = family === 'uni-app';
 const output = join(root, 'build', 'Automation', new Date().toISOString().replaceAll(':', '-') + '-' + process.pid);
 const terminalTool = process.env.JOBS_WEBSOCKET_CHAT_TOOL || fileURLToPath(new URL(
-  '../../JobsBaseConfig@JobsSwiftBaseConfigDemo/tools/【MacOS】websocket_chat.command/websocket_chat.dart',
+  '../../../JobsBaseConfig@JobsSwiftBaseConfigDemo/Scripts/tools/【MacOS】websocket_chat.command/websocket_chat.dart',
   import.meta.url,
 ));
 const children = [];

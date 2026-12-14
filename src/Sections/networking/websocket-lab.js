@@ -1,4 +1,4 @@
-import { button, el } from './dom.js';
+import { button, el } from '../../dom.js';
 
 const states = {
   idle: '空闲', connecting: '连接中', connected: '已连接',

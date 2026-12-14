@@ -64,8 +64,8 @@
   gap: 3px;
   padding: 16px 20px;
   border-radius: 12px;
-  background: #daf7ee;
-  color: #144c3d;
+  background: var(--world-clock-local-surface);
+  color: var(--world-clock-local-text);
   overflow-wrap: anywhere;
 }
 
@@ -73,9 +73,7 @@
 .world-clock-local h2 { margin-bottom: 4px; font-size: 1.13rem; }
 .world-clock-time { font-variant-numeric: tabular-nums; }
 .world-clock-local .world-clock-time { margin-block: 4px; font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 700; }
-.world-clock-local :is(span, .world-clock-date) { color: #255c4d; }
-[data-theme='dark'] .world-clock-local { background: #123d34; color: #dbfbf0; }
-[data-theme='dark'] .world-clock-local :is(span, .world-clock-date) { color: #b4e2d5; }
+.world-clock-local :is(span, .world-clock-date) { color: var(--world-clock-local-detail); }
 .world-clock-heading { padding-inline: 12px; color: var(--muted); font-size: .9rem; font-weight: 600; }
 
 .world-clock-zones {

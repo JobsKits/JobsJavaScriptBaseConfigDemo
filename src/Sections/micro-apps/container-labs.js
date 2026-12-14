@@ -1,4 +1,4 @@
-import { asset, button, el } from './dom.js';
+import { asset, button, el } from '../../dom.js';
 
 const protocol = 'JobsUniMicroApp.v1';
 const appId = 'jobs.learning.microapp';

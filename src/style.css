@@ -1,43 +1,10 @@
+@import './theme-colors.css';
+
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
-  color-scheme: light;
-  --bg: #f3f5f8;
-  --surface: #fff;
-  --text: #17253a;
-  --muted: #526278;
-  --line: #d9e1ea;
-  --accent: #185ccb;
-  --accent-ink: #fff;
-  --selection: #eaf2ff;
-  --shadow: 0 12px 40px #1c325a0f;
   --header: 68px;
   --shell-width: 900px;
   --gutter: clamp(16px, 5.5vw, 32px);
-  --catalog-canvas: #fbfbfd;
-  --catalog-card: #eff0f6;
-  --catalog-rule: #d5d8e2;
-  --catalog-accent: #0864bd;
-  --catalog-text: #191a21;
-  --catalog-muted: #575d6b;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #111825;
-  --surface: #1a2433;
-  --text: #edf3fb;
-  --muted: #b0bed0;
-  --line: #354456;
-  --accent: #8cbbff;
-  --accent-ink: #10213c;
-  --selection: #243a5b;
-  --shadow: none;
-  --catalog-canvas: #15161c;
-  --catalog-card: #242631;
-  --catalog-rule: #3c4051;
-  --catalog-accent: #8cc5ff;
-  --catalog-text: #f3f3f8;
-  --catalog-muted: #b1b4c3;
 }
 
 * { box-sizing: border-box; }
@@ -221,6 +188,7 @@ input:not([type="checkbox"]), select, textarea { min-height: 42px; padding: 8px 
 .main { min-width: 0; padding: 38px 0 65px; outline: none; }
 #app[data-page="home"] .main { padding-top: 6px; }
 #app[data-page="home"] .main > .page-content { margin-top: 0; }
+#app[data-page="world-clock"] .page-heading { text-align: center; }
 .page-heading h1 { margin: 0; font-size: clamp(26px, 4vw, 45px); line-height: 1.17; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .page-content { margin-top: 24px; }
 .back-link { display: inline-flex; align-items: center; min-height: 42px; padding: 0 7px; margin: -22px 0 10px -7px; border-radius: 8px; text-decoration: none; }

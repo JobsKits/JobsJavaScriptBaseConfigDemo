@@ -9,6 +9,7 @@ import { mountRouteText } from './route-text.js';
 import { formatSetting, settingsView } from './settings-view.js';
 import { splashMedia } from './splash-media.js';
 import '@jobs-web/advanced-list/style.css';
+import '@jobs-web/media-grid/style.css';
 import './style.css';
 import './app-diagnostics.css';
 import './home-floating-controls.css';
@@ -75,6 +76,7 @@ const appTip = el('div', { class: 'app-tip', role: 'status' });
 let appTipTimer;
 const floatingFeedback = el('div', { class: 'home-floating-feedback', role: 'status' });
 const floating = createHomeFloatingControls({ t, locale: () => locale, openWorldClock: () => navigate('world-clock'),
+  hideClock: () => changeSetting('showFloatingClock', false),
   announce(message) {
     window.clearTimeout(floatingFeedbackTimer);
     floatingFeedback.textContent = message;

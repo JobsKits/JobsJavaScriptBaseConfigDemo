@@ -1,55 +1,57 @@
 # <span id="前言">JavaScript 路由对照表</span>
 
-2026-12-01 对照运行中的 Swift UIKit 模拟器和此前引入的 Swift 目录快照。当前 [JavaScript 目录](../JobsByWebPackages/JobsWebLab/catalog.json) 按实际技术命名，包含 13 个分组、44 条可运行入口和 0 条二级路由。44 条入口各有功能图标。App 外壳的首页、搜索、最近使用、设置、世界时钟、用户信息、异常日志与旧关于链接另计 8 条页面路由。开屏、弹层与抽屉作为浮层统计。浏览器能力检测与原生宿主要求见 [资产盘点](<./JavaScript App 骨架资产盘点.md>)。
+2026-12-01 对照运行中的 Swift UIKit 模拟器和此前引入的 Swift 目录快照。当前 [JavaScript 目录](../JobsByWebPackages/JobsWebLab/catalog.json) 按实际技术命名，截至 2026-12-04 包含 14 个分组、46 条可运行入口和 0 条二级路由。46 条入口各有功能图标。App 外壳的首页、搜索、最近使用、设置、世界时钟、用户信息、异常日志与旧关于链接另计 8 条页面路由。开屏、弹层与抽屉作为浮层统计。浏览器能力检测与原生宿主要求见 [资产盘点](<./JavaScript App 骨架资产盘点.md>)。
 
 ## 一、<span id="current-routes">JavaScript 当前目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 分组 | 页面 | JavaScript 技术 | 实现范围 | 路由 ID | 位置 |
 | --- | --- | --- | --- | --- | --- |
-| 微应用与容器技术学习 | JavaScript ↔ 原生 SDK | `iOS WKWebView / Android WebView` | iOS / Android 宿主 | `NativeSDKBridgeDemo` | [源码](../src/native-bridge.js) |
-| 微应用与容器技术学习 | 网页与 iframe 双向消息 | `window.postMessage` | JS / Web 实现 | `JobsMicroApplicationDemoVC` | [源码](../src/container-labs.js) |
-| 微应用与容器技术学习 | 多账号独立会话 | `localStorage` | JS / Web 教学子集 | `JobsMultiSessionDemoVC` | [源码](../src/container-labs.js) |
-| 微应用与容器技术学习 | 微应用注册表 | `JavaScript` | JS / Web 教学子集 | `JobsMPaaSDemoVC` | [源码](../src/container-labs.js) |
-| 微应用与容器技术学习 | 命名空间草稿与路径校验 | `localStorage` | JS / Web 实现 | `JobsSandboxDemoVC` | [源码](../src/container-labs.js) |
-| 微应用与容器技术学习 | PWA 离线页面 | `Service Worker · Cache API` | 系统浏览器 | `JobsPWADemoVC` | [源码](../src/container-labs.js) |
-| 数据库 | IndexedDB | `对象仓库、索引与事务` | JS / Web 实现 | `IndexedDBDemo` | [源码](../src/database-labs.js) |
-| 数据库 | localStorage | `同源共享的持久键值存储` | JS / Web 实现 | `LocalStorageDemo` | [源码](../src/database-labs.js) |
-| 数据库 | sessionStorage | `当前标签页会话的键值存储` | JS / Web 实现 | `SessionStorageDemo` | [源码](../src/database-labs.js) |
-| 浏览器与设备能力 | 剪贴板与粘贴反馈 | `Clipboard API` | JS / Web 实现 | `JobsClipboardCueDemoVC` | [源码](../src/extended-labs.js) |
-| 浏览器与设备能力 | 本地图片与 CSS 滤镜 | `File API · CSS filter` | JS / Web 教学子集 | `PhotoAlbumDemoVC` | [源码](../src/extended-labs.js) |
-| 计时与进度 | 节流与防抖 | `Performance API · setTimeout` | JS / Web 实现 | `JobsWorkerDemoVC` | [源码](../src/labs.js) |
-| 计时与进度 | 正计时 | `Performance API` | JS / Web 实现 | `TimerDemoVC` | [源码](../src/labs.js) |
-| 计时与进度 | 指针旋转时钟 | `Date · CSS rotate` | JS / Web 实现 | `JobsImageRotationDemoVC` | [源码](../src/labs.js) |
-| 计时与进度 | 自动轮播 | `setInterval · CSS` | JS / Web 教学子集 | `JobsMarqueeDemoVC` | [源码](../src/extended-labs.js) |
-| 计时与进度 | 倒计时按钮 | `Performance API` | JS / Web 实现 | `JobsCountdownDemoVC` | [源码](../src/labs.js) |
-| 计时与进度 | 本地时钟 | `Date · Intl.DateTimeFormat` | JS / Web 实现 | `ClockDemoVC` | [源码](../src/labs.js) |
-| 计时与进度 | 带进度条的倒计时 | `HTML progress` | JS / Web 实现 | `JobsCountdownLayerDemoVC` | [源码](../src/labs.js) |
-| 计时与进度 | 可调进度条 | `HTML range · progress` | JS / Web 实现 | `JobsProgressDemoVC` | [源码](../src/labs.js) |
-| 文本标签 | 可交互文本标签 | `DOM · CSS` | JS / Web 教学子集 | `JobsInteractiveLabelDemoVC` | [源码](../src/extended-labs.js) |
-| 文本标签 | 项目符号文本 | `HTML list` | JS / Web 实现 | `JobsBulletTextDemoVC` | [源码](../src/extended-labs.js) |
-| Web 组件与异步 | 公历与农历转换 | `Intl.DateTimeFormat` | JS / Web 实现 | `LunarDemoVC` | [源码](../src/extended-labs.js) |
-| Web 组件与异步 | Promise 并发与错误处理 | `Promise.all · Promise.allSettled` | JS / Web 实现 | `PromiseKitDemoVC` | [源码](../src/extended-labs.js) |
-| 网络请求 | Fetch 请求与取消 | `Fetch API · AbortController` | JS / Web 实现 | `JobsNetworkingDemoVC` | [源码](../src/labs.js) |
-| 网络请求 | ↔️ WebSocket 双向通信 | `WebSocket` · `websocket_chat` | 浏览器已验 | `JobsWebSocketDemoVC` | [源码](../src/websocket-lab.js) |
-| 炫技特效 | 可滑动卡片 | `CSS transforms · Pointer Events` | JS / Web 教学子集 | `JobsCardStackDemoVC` | [源码](../src/extended-labs.js) |
-| Web 界面与表单 | 按钮与交互状态 | `HTML button · ARIA` | JS / Web 实现 | `UIButtonDemoVC` | [源码](../src/labs.js) |
-| Web 界面与表单 | 单行输入与密码 | `HTML input` | JS / Web 实现 | `UITextFieldDemoVC` | [源码](../src/extended-labs.js) |
-| Web 界面与表单 | 多行文本输入 | `HTML textarea` | JS / Web 实现 | `UITextViewDemoVC` | [源码](../src/extended-labs.js) |
-| Web 界面与表单 | 目录查询 | `JavaScript` | JS / Web 实现 | `JobsSwiftSearcherDemoVC` | [源码](../src/labs.js) |
-| Web 界面与表单 | 长按与右键操作 | `Pointer Events · contextmenu` | JS / Web 教学子集 | `JobsContextMenuDemoVC` | [源码](../src/extended-labs.js) |
-| 实用工具集 | 随机数与概率 | `JavaScript` | JS / Web 实现 | `JobsRandomNumberDemoVC` | [源码](../src/extended-labs.js) |
-| 实用工具集 | 日期选择器 | `HTML input[type=date]` | JS / Web 实现 | `JobsSwiftCalendarDemoVC` | [源码](../src/labs.js) |
-| 实用工具集 | 数字步进输入 | `HTML button · output` | JS / Web 实现 | `JobsSwiftNumberStepperDemoVC` | [源码](../src/labs.js) |
-| 实用工具集 | 标签页切换 | `ARIA tabs` | JS / Web 实现 | `TabBarDemoVC` | [源码](../src/extended-labs.js) |
-| 实用工具集 | 短时提示 | `ARIA live region` | JS / Web 实现 | `ToastDemoVC` | [源码](../src/labs.js) |
-| 实用工具集 | 网页对话框 | `HTML dialog` | JS / Web 实现 | `UIAlertDemoVC` | [源码](../src/labs.js) |
-| 实用工具集 | 二维码与条形码 | `Canvas · jsbarcode · qrcode-generator` | JS / Web 实现 | `QRCodeDemoVC` | [源码](../src/extended-labs.js) |
-| 实用工具集 | 中国大陆身份证号码校验 | `JavaScript` | JS / Web 实现 | `CNIDDemoVC` | [源码](../src/extended-labs.js) |
-| 常见功能页面 | 消息 | `JobsWebAdvancedList` | JS / Web 实现 | `MessageListDemoVC` | [源码](../src/message-list.js) |
-| 富文本与普通文本 | 富文本预览 | `DOM · CSS` | JS / Web 教学子集 | `RichTextDemoVC` | [源码](../src/extended-labs.js) |
-| 富文本与普通文本 | Unicode 文本统计 | `JavaScript String` | JS / Web 实现 | `JobsTextDemoVC` | [源码](../src/labs.js) |
-| 富文本与普通文本 | 文本压缩与解压 | `CompressionStream` | JS / Web 教学子集 | `JobsStringCompressionDemoVC` | [源码](../src/extended-labs.js) |
-| 其他 | JSON 解码与值规范化 | `JSON.parse` | JS / Web 教学子集 | `SafeCodableDemoVC` | [源码](../src/extended-labs.js) |
+| 微应用与容器技术学习 | JavaScript ↔ 原生 SDK | `iOS WKWebView / Android WebView` | iOS / Android 宿主 | `NativeSDKBridgeDemo` | [源码](../src/Sections/micro-apps/native-bridge.js) |
+| 微应用与容器技术学习 | 网页与 iframe 双向消息 | `window.postMessage` | JS / Web 实现 | `JobsMicroApplicationDemoVC` | [源码](../src/Sections/micro-apps/container-labs.js) |
+| 微应用与容器技术学习 | 多账号独立会话 | `localStorage` | JS / Web 教学子集 | `JobsMultiSessionDemoVC` | [源码](../src/Sections/micro-apps/container-labs.js) |
+| 微应用与容器技术学习 | 微应用注册表 | `JavaScript` | JS / Web 教学子集 | `JobsMPaaSDemoVC` | [源码](../src/Sections/micro-apps/container-labs.js) |
+| 微应用与容器技术学习 | 命名空间草稿与路径校验 | `localStorage` | JS / Web 实现 | `JobsSandboxDemoVC` | [源码](../src/Sections/micro-apps/container-labs.js) |
+| 微应用与容器技术学习 | PWA 离线页面 | `Service Worker · Cache API` | 系统浏览器 | `JobsPWADemoVC` | [源码](../src/Sections/micro-apps/container-labs.js) |
+| 数据库 | IndexedDB | `对象仓库、索引与事务` | JS / Web 实现 | `IndexedDBDemo` | [源码](../src/Sections/database/database-labs.js) |
+| 数据库 | localStorage | `同源共享的持久键值存储` | JS / Web 实现 | `LocalStorageDemo` | [源码](../src/Sections/database/database-labs.js) |
+| 数据库 | sessionStorage | `当前标签页会话的键值存储` | JS / Web 实现 | `SessionStorageDemo` | [源码](../src/Sections/database/database-labs.js) |
+| 基础功能与导航容器 | 九宫格 | `Pointer Events · File API` | 独立模块，支持编辑或只读 | `JobsMediaGridDemoVC` | [源码](../src/Sections/basic-navigation/media-grid-demos.js) |
+| 基础功能与导航容器 | 朋友圈 | `DOM · CSS · HTML video` | 本地动态，复用只读九宫格 | `JobsMediaGridMomentsDemoVC` | [源码](../src/Sections/basic-navigation/media-grid-demos.js) |
+| 浏览器与设备能力 | 剪贴板与粘贴反馈 | `Clipboard API` | JS / Web 实现 | `JobsClipboardCueDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| 浏览器与设备能力 | 本地图片与 CSS 滤镜 | `File API · CSS filter` | JS / Web 教学子集 | `PhotoAlbumDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| 计时与进度 | 节流与防抖 | `Performance API · setTimeout` | JS / Web 实现 | `JobsWorkerDemoVC` | [源码](../src/Sections/shared/labs.js) |
+| 计时与进度 | 正计时 | `Performance API` | JS / Web 实现 | `TimerDemoVC` | [源码](../src/Sections/shared/labs.js) |
+| 计时与进度 | 指针旋转时钟 | `Date · CSS rotate` | JS / Web 实现 | `JobsImageRotationDemoVC` | [源码](../src/Sections/shared/labs.js) |
+| 计时与进度 | 自动轮播 | `setInterval · CSS` | JS / Web 教学子集 | `JobsMarqueeDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| 计时与进度 | 倒计时按钮 | `Performance API` | JS / Web 实现 | `JobsCountdownDemoVC` | [源码](../src/Sections/shared/labs.js) |
+| 计时与进度 | 本地时钟 | `Date · Intl.DateTimeFormat` | JS / Web 实现 | `ClockDemoVC` | [源码](../src/Sections/shared/labs.js) |
+| 计时与进度 | 带进度条的倒计时 | `HTML progress` | JS / Web 实现 | `JobsCountdownLayerDemoVC` | [源码](../src/Sections/shared/labs.js) |
+| 计时与进度 | 可调进度条 | `HTML range · progress` | JS / Web 实现 | `JobsProgressDemoVC` | [源码](../src/Sections/shared/labs.js) |
+| 文本标签 | 可交互文本标签 | `DOM · CSS` | JS / Web 教学子集 | `JobsInteractiveLabelDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| 文本标签 | 项目符号文本 | `HTML list` | JS / Web 实现 | `JobsBulletTextDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| Web 组件与异步 | 公历与农历转换 | `Intl.DateTimeFormat` | JS / Web 实现 | `LunarDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| Web 组件与异步 | Promise 并发与错误处理 | `Promise.all · Promise.allSettled` | JS / Web 实现 | `PromiseKitDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| 网络请求 | Fetch 请求与取消 | `Fetch API · AbortController` | JS / Web 实现 | `JobsNetworkingDemoVC` | [源码](../src/Sections/shared/labs.js) |
+| 网络请求 | ↔️ WebSocket 双向通信 | `WebSocket` · `websocket_chat` | 浏览器已验 | `JobsWebSocketDemoVC` | [源码](../src/Sections/networking/websocket-lab.js) |
+| 炫技特效 | 可滑动卡片 | `CSS transforms · Pointer Events` | JS / Web 教学子集 | `JobsCardStackDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| Web 界面与表单 | 按钮与交互状态 | `HTML button · ARIA` | JS / Web 实现 | `UIButtonDemoVC` | [源码](../src/Sections/shared/labs.js) |
+| Web 界面与表单 | 单行输入与密码 | `HTML input` | JS / Web 实现 | `UITextFieldDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| Web 界面与表单 | 多行文本输入 | `HTML textarea` | JS / Web 实现 | `UITextViewDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| Web 界面与表单 | 目录查询 | `JavaScript` | JS / Web 实现 | `JobsSwiftSearcherDemoVC` | [源码](../src/Sections/shared/labs.js) |
+| Web 界面与表单 | 长按与右键操作 | `Pointer Events · contextmenu` | JS / Web 教学子集 | `JobsContextMenuDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| 实用工具集 | 随机数与概率 | `JavaScript` | JS / Web 实现 | `JobsRandomNumberDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| 实用工具集 | 日期选择器 | `HTML input[type=date]` | JS / Web 实现 | `JobsSwiftCalendarDemoVC` | [源码](../src/Sections/shared/labs.js) |
+| 实用工具集 | 数字步进输入 | `HTML button · output` | JS / Web 实现 | `JobsSwiftNumberStepperDemoVC` | [源码](../src/Sections/shared/labs.js) |
+| 实用工具集 | 标签页切换 | `ARIA tabs` | JS / Web 实现 | `TabBarDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| 实用工具集 | 短时提示 | `ARIA live region` | JS / Web 实现 | `ToastDemoVC` | [源码](../src/Sections/shared/labs.js) |
+| 实用工具集 | 网页对话框 | `HTML dialog` | JS / Web 实现 | `UIAlertDemoVC` | [源码](../src/Sections/shared/labs.js) |
+| 实用工具集 | 二维码与条形码 | `Canvas · jsbarcode · qrcode-generator` | JS / Web 实现 | `QRCodeDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| 实用工具集 | 中国大陆身份证号码校验 | `JavaScript` | JS / Web 实现 | `CNIDDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| 常见功能页面 | 消息 | `JobsWebAdvancedList` | JS / Web 实现 | `MessageListDemoVC` | [源码](../src/Sections/feature-pages/message-list.js) |
+| 富文本与普通文本 | 富文本预览 | `DOM · CSS` | JS / Web 教学子集 | `RichTextDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| 富文本与普通文本 | Unicode 文本统计 | `JavaScript String` | JS / Web 实现 | `JobsTextDemoVC` | [源码](../src/Sections/shared/labs.js) |
+| 富文本与普通文本 | 文本压缩与解压 | `CompressionStream` | JS / Web 教学子集 | `JobsStringCompressionDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
+| 其他 | JSON 解码与值规范化 | `JSON.parse` | JS / Web 教学子集 | `SafeCodableDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |
 
 ## 二、<span id="swift-audit">此前导入的 Swift 目录逐项核对</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

@@ -1,7 +1,7 @@
 import { createTimer, searchCatalog, summarizeText } from '@jobs-web/lab';
-import { databaseLabs } from './database-labs.js';
-import { asset, button, el } from './dom.js';
-import { websocketLab } from './websocket-lab.js';
+import { databaseLabs } from '../database/database-labs.js';
+import { asset, button, el } from '../../dom.js';
+import { websocketLab } from '../networking/websocket-lab.js';
 
 function addPanel(host, ...children) {
   const panel = el('section', { class: 'lab-panel' }, ...children);

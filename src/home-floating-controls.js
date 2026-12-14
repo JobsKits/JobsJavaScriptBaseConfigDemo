@@ -4,7 +4,7 @@ const CLOCK_HOLD = 450;
 const ROUND_HOLD = 800;
 const DRAG_DISTANCE = 12;
 
-export function createHomeFloatingControls({ t, locale, openWorldClock, announce }) {
+export function createHomeFloatingControls({ t, locale, openWorldClock, hideClock, announce }) {
   const clockTitle = el('span');
   const clockTime = el('time');
   const spinValue = el('span', { 'aria-hidden': 'true' }, '0');
@@ -120,7 +120,8 @@ export function createHomeFloatingControls({ t, locale, openWorldClock, announce
     const { control } = press;
     const dx = event.clientX - press.clientX;
     const dy = event.clientY - press.clientY;
-    if (!control.hasAttribute('data-dragging') && Math.hypot(dx, dy) > DRAG_DISTANCE) {
+    press.moved ||= Math.hypot(dx, dy) > DRAG_DISTANCE;
+    if (!control.hasAttribute('data-dragging') && press.moved) {
       window.clearTimeout(press.timer);
       suppressedClick = control;
       if (control !== clock) {
@@ -128,19 +129,26 @@ export function createHomeFloatingControls({ t, locale, openWorldClock, announce
         delete control.dataset.charging;
       }
     }
-    if (control.hasAttribute('data-dragging')) place(control, press.x + dx, press.y + dy);
+    if (press.moved && control.hasAttribute('data-dragging')) place(control, press.x + dx, press.y + dy);
   }
 
   function endPress(event) {
     if (!press || (event && event.pointerId !== press.pointerId)) return;
-    const { control, pointerId, timer } = press;
+    const { control, pointerId, timer, moved, clientX, clientY } = press;
+    const releasedHere = event?.type === 'pointerup' && !moved
+      && Math.hypot(event.clientX - clientX, event.clientY - clientY) <= DRAG_DISTANCE;
+    if (control === clock && !releasedHere) suppressedClick = clock;
     press = undefined;
     window.clearTimeout(timer);
     if (control.hasPointerCapture(pointerId)) control.releasePointerCapture(pointerId);
     delete control.dataset.charging;
     if (control.hasAttribute('data-dragging')) {
       delete control.dataset.dragging;
-      if (positions.has(control) && !element.hidden && !control.hidden) dock(control);
+      if (control === clock && releasedHere) {
+        hideClock();
+      } else if (moved && positions.has(control) && !element.hidden && !control.hidden) {
+        dock(control);
+      }
     }
   }
 
@@ -209,6 +217,7 @@ export function createHomeFloatingControls({ t, locale, openWorldClock, announce
     if (document.hidden) endPress();
     syncTicker();
   });
+  window.addEventListener('blur', () => endPress());
   window.addEventListener('resize', keepOnScreen);
   refreshLanguage();
   return { element, update, refreshLanguage };
