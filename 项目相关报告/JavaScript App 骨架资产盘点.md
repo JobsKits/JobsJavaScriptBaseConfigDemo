@@ -1,6 +1,6 @@
 # JavaScript App 骨架资产盘点
 
-2026-12-01 对照运行中的 Swift UIKit 模拟器和 JavaScript 源码。2026-12-04 的运行目录包含 14 组、46 个一级实验。旧 Swift 目录逐项说明、当前路由与适用宿主见 [逐路由对照](<./JavaScript 路由对照表.md>)。
+2026-12-01 对照运行中的 Swift UIKit 模拟器和 JavaScript 源码。2026-12-15 的运行目录包含 14 组、47 个一级实验。旧 Swift 目录逐项说明、当前路由与适用宿主见 [逐路由对照](<./JavaScript 路由对照表.md>)。
 
 | 资产 | 当前行为、默认值与生命周期 | 实现 |
 | --- | --- | --- |
@@ -9,7 +9,7 @@
 | 消息 | 两个入口分别显示紧凑站内信和进阶消息模态弹窗。进阶列表支持自定义单元格、网格、多选、左滑操作和长按置顶／删除。二次确认删除，取消保留数据。样本与选择仅存在于当前页面 | [消息入口](../src/Sections/feature-pages/message-list.js)、[列表包](../JobsByWebPackages/JobsWebAdvancedList/README.md) |
 | 九宫格与朋友圈 | 首页「基础功能与导航容器」提供两个入口。九宫格默认编辑模式，上限 9 个，添加格跟在资源后。长按换位或拖到垃圾桶删除。关闭编辑后点按或长按统一预览，视频初始静音。朋友圈只读展示九宫格，无文案时省略正文区域。「⋯」显示横排点赞和评论，外点或滚动时关闭。样例选择、点赞和评论留在当前页面，离页释放对象 URL、手势和预览 | [Demo](../src/Sections/basic-navigation/media-grid-demos.js) · [模块](../JobsByWebPackages/JobsWebMediaGrid/README.md) |
 | 开屏 | 直接打开或刷新首页时默认显示 5 秒，默认使用本地图片。右上角显示倒计时，可点击跳过或按 Esc，结束后解除遮挡并恢复首页交互。设置可选择本地图片、GIF、视频或远程图片、视频，远程资源失败时使用本地资源。GIF 和本地视频由项目图标制作，远程图片与视频使用 Jobs 项目公开素材。Demo 深链接直达 | [应用入口](../src/main.js) · [开屏资源](../public/assets/) · [设置选项](../JobsByWebPackages/JobsWebLab/index.js) |
-| 首页与目录 | 居中显示项目图标、功能实验室和 JS 工程名。右侧提供搜索、全部展开或收缩、设置和分组排序。分组卡片显示序号、实际条数、展开状态和方向箭头。首次打开默认展开首组，置顶与分组顺序持久保存。46 个实验按 Swift 对应功能或 Web 能力配置 Cell 图标，搜索、最近使用与置顶沿用同一图标 | [应用入口](../src/main.js) · [实验目录](../JobsByWebPackages/JobsWebLab/catalog.json) · [图标](../src/icons.js) |
+| 首页与目录 | 居中显示项目图标、功能实验室和 JS 工程名。右侧提供搜索、全部展开或收缩、设置和分组排序。分组卡片显示序号、实际条数、展开状态和方向箭头。首次打开默认展开首组，置顶与分组顺序持久保存。47 个实验按 Swift 对应功能或 Web 能力配置 Cell 图标，搜索、最近使用与置顶沿用同一图标 | [应用入口](../src/main.js) · [实验目录](../JobsByWebPackages/JobsWebLab/catalog.json) · [图标](../src/icons.js) |
 | 左侧抽屉 | 显示用户信息、异常日志、最近使用、设置、关于。遮罩接收点按并关闭抽屉。关于收起抽屉后显示短提示并留在当前页。抽屉打开时遮挡首页悬浮控件，关闭后恢复 | [应用入口](../src/main.js) · [交互样式](../src/app-diagnostics.css) |
 | 用户信息 | 展示当前访客身份、应用语言和设备时区。语言与时区由页面读取，打开时展示，不建立用户账号或复制 Swift 中的账号数据 | [诊断与用户信息](../src/app-diagnostics.js) |
 | 异常日志 | 从页面初始化起监听未捕获脚本错误与未处理的 Promise 拒绝，最多保留最近 50 条。按应用来源保存在本地，存储不可用时保留在当前页面内存。日志为空时清空按钮禁用，有记录时可确认清空。浏览器或宿主进程崩溃由各宿主诊断 | [诊断与用户信息](../src/app-diagnostics.js) |
@@ -20,6 +20,7 @@
 | 搜索与浏览 | 从功能菜单唤起独立搜索。支持标题、分组、技术名称和保留条目的稳定 ID。精确 ID 优先。结果沿用目录信息。打开条目后保存最近访问和搜索记录，历史支持单条删除或确认清空。URL hash 支持直达与前进、后退 | [搜索模型](../JobsByWebPackages/JobsWebLab/index.js) · [应用入口](../src/main.js) |
 | 计时 | 倒计时默认 7→0，可设起止数字、开始、暂停、继续及重置。实验还含时钟、正计时、进度和输入节流防抖。离开路由清理间隔、超时或进行中的 Fetch | [基础实验](../src/Sections/shared/labs.js) |
 | 数据库与存储 | IndexedDB 以空列表起步，支持事务增删改查及名称索引。旧浏览器样例记录首次进入时迁移，原值保留。localStorage 保存所选键与值并演示跨标签页同步，sessionStorage 刷新保留且按标签页隔离。数据归各自 Web 来源及宿主 | [存储实验](../src/Sections/database/database-labs.js) |
+| JobsMobileDB | [本地包](../Packages/JobsMobileDB/package.json)由 [**npm**](https://www.npmjs.com/) 安装，构建插件提供同版数据库与工作线程。[JobsMobileDB](../src/Sections/database/mobile-db.js) 在首页「数据库」分组使用 `JobsMobileDBDemo`。默认账号 A，首次为空。账号 A、B 和压测库分别使用同源 [**OPFS**](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system) 文件，清除站点数据会移除它们。每次操作结束后关闭数据库并释放 [**Worker**](https://developer.mozilla.org/en-US/docs/Web/API/Worker)，离开页面后丢弃迟到的结果。重置需确认，仅清空当前账号的样例消息。 2026-12-15 用 [**Google Chrome**](https://www.google.com/chrome/) 159.0.8154.59 在 [**macOS**](https://www.apple.com/macos/) arm64、390 × 844 视口实测，`0.1.0-dev` 和 [**SQLite**](https://www.sqlite.org/) 3.53.0 通过从首页到返回的 20 步核对，包含 1,000 条样例、离线发送、刷新及重开、每页 50 条、重复确认、回滚、切换和重置。内嵌浏览器和真机未验。独立库分 10 批写入 10,000 条，重开后逐条验证 200 页，含启动与关闭共 3248.5 ms。三宿主并行运行，单次调用只供功能回归，不作正式基准。[原始记录](./JobsMobileDB/Chrome.json) · [截图](./JobsMobileDB/Chrome.png) · [复测脚本](../Scripts/Tools/jobs-mobile-db.mjs) | [演示逻辑](../Packages/JobsMobileDB/Assets/Demo.mjs) |
 | 网络与工具 | Fetch GET 读取工程内 JSON，离开页面取消进行中的请求。扩展实验包含二维码、Code128、剪贴板、本地图片、身份证校验、文本压缩和表单，部分能力受 WebView 版本或权限限制 | [基础实验](../src/Sections/shared/labs.js) · [扩展实验](../src/Sections/shared/extended-labs.js) |
 | WebSocket 互聊 | 「网络请求」中的 `JobsWebSocketDemoVC` 连接真实终端服务。HTTP 默认用当前网页主机及 `8765`，可手填地址。HTTPS 须使用 WSS。聊天记录留在当前页面，离开时关闭连接。浏览器已验，原生 WebView 待验 | [聊天页](../src/Sections/networking/websocket-lab.js) · [浏览器巡检](../Scripts/Tools/browser-inspection.mjs) |
 | 浏览器容器 | 沙箱 iframe 仅接受合法消息，允许查询宿主和保存草稿。两个账号及两个模块分别保存。Service Worker 在系统浏览器中登记、查看和清除样例目录缓存，WebView 页面显示适用提示 | [容器实验](../src/Sections/micro-apps/container-labs.js) · [离线 worker](../public/assets/jobs-container/offline/worker.js) |

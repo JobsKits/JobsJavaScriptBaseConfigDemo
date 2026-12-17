@@ -18,6 +18,7 @@
     "automation": "node Scripts/Tools/browser-inspection.mjs javascript"
   },
   "dependencies": {
+    "@jobs/mobile-db": "file:Packages/JobsMobileDB",
     "@jobs-web/advanced-list": "1.0.0",
     "@jobs-web/lab": "1.0.0",
     "@jobs-web/media-grid": "1.0.0",

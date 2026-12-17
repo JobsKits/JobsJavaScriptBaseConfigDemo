@@ -1,6 +1,6 @@
 # <span id="前言">JavaScript 路由对照表</span>
 
-2026-12-01 对照运行中的 Swift UIKit 模拟器和此前引入的 Swift 目录快照。当前 [JavaScript 目录](../JobsByWebPackages/JobsWebLab/catalog.json) 按实际技术命名，截至 2026-12-04 包含 14 个分组、46 条可运行入口和 0 条二级路由。46 条入口各有功能图标。App 外壳的首页、搜索、最近使用、设置、世界时钟、用户信息、异常日志与旧关于链接另计 8 条页面路由。开屏、弹层与抽屉作为浮层统计。浏览器能力检测与原生宿主要求见 [资产盘点](<./JavaScript App 骨架资产盘点.md>)。
+2026-12-01 对照运行中的 Swift UIKit 模拟器和此前引入的 Swift 目录快照。当前 [JavaScript 目录](../JobsByWebPackages/JobsWebLab/catalog.json) 按实际技术命名，截至 2026-12-15 包含 14 个分组、47 条可运行入口和 0 条二级路由。47 条入口各有功能图标。App 外壳的首页、搜索、最近使用、设置、世界时钟、用户信息、异常日志与旧关于链接另计 8 条页面路由。开屏、弹层与抽屉作为浮层统计。浏览器能力检测与原生宿主要求见 [资产盘点](<./JavaScript App 骨架资产盘点.md>)。
 
 ## 一、<span id="current-routes">JavaScript 当前目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -15,6 +15,7 @@
 | 数据库 | IndexedDB | `对象仓库、索引与事务` | JS / Web 实现 | `IndexedDBDemo` | [源码](../src/Sections/database/database-labs.js) |
 | 数据库 | localStorage | `同源共享的持久键值存储` | JS / Web 实现 | `LocalStorageDemo` | [源码](../src/Sections/database/database-labs.js) |
 | 数据库 | sessionStorage | `当前标签页会话的键值存储` | JS / Web 实现 | `SessionStorageDemo` | [源码](../src/Sections/database/database-labs.js) |
+| 数据库 | JobsMobileDB | `WebAssembly · OPFS` | 真实核心与同源持久化 | `JobsMobileDBDemo` | [页面](../src/Sections/database/mobile-db.js) · [逻辑](../Packages/JobsMobileDB/Assets/Demo.mjs) |
 | 基础功能与导航容器 | 九宫格 | `Pointer Events · File API` | 独立模块，支持编辑或只读 | `JobsMediaGridDemoVC` | [源码](../src/Sections/basic-navigation/media-grid-demos.js) |
 | 基础功能与导航容器 | 朋友圈 | `DOM · CSS · HTML video` | 本地动态，复用只读九宫格 | `JobsMediaGridMomentsDemoVC` | [源码](../src/Sections/basic-navigation/media-grid-demos.js) |
 | 浏览器与设备能力 | 剪贴板与粘贴反馈 | `Clipboard API` | JS / Web 实现 | `JobsClipboardCueDemoVC` | [源码](../src/Sections/shared/extended-labs.js) |

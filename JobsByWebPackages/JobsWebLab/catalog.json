@@ -82,6 +82,13 @@
         "subtitle": "当前标签页会话的键值存储",
         "icon": "cylinder.split.1x2",
         "source": "src/Sections/database/database-labs.js"
+      },
+      {
+        "id": "JobsMobileDBDemo",
+        "title": "JobsMobileDB",
+        "subtitle": "WebAssembly · OPFS",
+        "icon": "cylinder.fill",
+        "source": "src/Sections/database/mobile-db.js"
       }
     ]
   },

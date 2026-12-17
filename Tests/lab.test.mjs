@@ -16,7 +16,8 @@ test('exposes only working Web labs and identifies labs that need a particular h
 
 test('uses JavaScript storage titles and resolves legacy bookmarks to the actual equivalents', () => {
   const database = catalog.find(group => group.id === 'database');
-  assert.deepEqual(database.children.map(entry => entry.title), ['IndexedDB', 'localStorage', 'sessionStorage']);
+  assert.deepEqual(database.children.map(entry => entry.title), ['IndexedDB', 'localStorage', 'sessionStorage', 'JobsMobileDB']);
+  assert.equal(allLabs.JobsMobileDBDemo.status, 'browser-only');
   assert.equal(getRoute('FMDBDemoVC').id, 'IndexedDBDemo');
   assert.equal(getRoute('YTKNetworkDemoVC.CONNECT').id, 'JobsNetworkingDemoVC');
   assert.equal(getRoute('JobsARKitDemoVC'), undefined);
@@ -86,4 +87,21 @@ test('selects one world-clock zone per effective UTC offset and accounts for DST
 test('measures Unicode text and normalizes Windows line breaks', () => {
   assert.deepEqual(summarizeText('👋 Jobs\r\n功能'), { characters: 9, words: 3, lines: 2 });
   assert.deepEqual(summarizeText(''), { characters: 0, words: 0, lines: 0 });
+});
+
+test('JobsMobileDB ships its worker and compiled database ABI', async () => {
+  const root = new URL('./Assets/', import.meta.resolve('@jobs/mobile-db'));
+  const { openDatabase, loadDemo } = await import('@jobs/mobile-db');
+  assert.equal(typeof openDatabase, 'function');
+  assert.equal(typeof loadDemo, 'function');
+  const { readFile } = await import('node:fs/promises');
+  const demo = await import(new URL('Demo.mjs', root));
+  assert.equal(typeof demo.mount, 'function');
+  assert.equal(typeof demo.runDemo, 'function');
+  for (const file of ['Worker.mjs', 'Mobile.mjs']) {
+    assert.ok((await readFile(new URL(file, root))).length > 0, file);
+  }
+  const wasm = new WebAssembly.Module(await readFile(new URL('Mobile.wasm', root)));
+  const names = WebAssembly.Module.exports(wasm).map(item => item.name);
+  for (const symbol of ['mount_db', 'call_db', 'release_db']) assert.ok(names.includes(symbol), symbol);
 });

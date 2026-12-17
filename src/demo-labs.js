@@ -5,7 +5,10 @@ import { mountMessageList } from './Sections/feature-pages/message-list.js';
 import { nativeBridgeLabs } from './Sections/micro-apps/native-bridge.js';
 import { mediaGridLabs } from './Sections/basic-navigation/media-grid-demos.js';
 
+import { mountMobileDB } from './Sections/database/mobile-db.js';
+
 export const allLabs = {
+  JobsMobileDBDemo: { mount: mountMobileDB, status: 'browser-only' },
   ...containerLabs,
   ...extendedLabs,
   ...labs,
